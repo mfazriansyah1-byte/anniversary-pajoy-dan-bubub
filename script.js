@@ -24,7 +24,7 @@ const CONFIG = {
     { time: 142, text: "Ku di liang yang satu, ku di sebelahmu." }
   ],
   story: [
-    { date: "1 DESEMBER 2023", title: "Hari ketika semuanya dimulai", text: "Dari obrolan sederhana di ig, sampai kita tentuin tanggal anniversary kita sama-sama di atas motor. Sampai saat ini, kita sudah anniversary yang ke 4, syang." },
+    { date: "1 DESEMBER 2023", title: "Hari ketika semuanya dimulai", text: "Dari obrolan sederhana di ig, sampai kita tentuin tanggal anniversary kita sama-sama di atas motor. Sampai saat ini, kita sudah anniversary yang ke 3, syang." },
     { date: "MOMEN KECIL KITA", title: "Tawa yang selalu kurindukan", text: "Candaan receh, jalan tanpa tujuan asalkan bisa lama-lama sama Bubub pakai motor, apalagi Supra getar itu, main ml dari senang sampe ga mau main karna takut bintang turun, samperin bubub ke unj supaya kita bisa pulang bareng dan jajan di sana walaupun di kreta sama di tj desek desekan asal sama bubub itu bahagia banget bub beneran candu bub. Ceritanya rasanya tidak akan pernah habis, Bub, sampai kapan pun." },
     { date: "HARI INI", title: "Masih kamu, tetap kamu, dan selama-lamanya tetap kamu pemenangnya, sayang", text: "Makasih ya, syang, udah sampai sejauh ini, Bub. Petualangan kita masih sangat panjang. Kamu tetap sama aku ya, sayang, sampai orang-orang berkata, “Keluarga kecil itu impian semua orang.”" }
   ],
