@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <meta name="theme-color" content="#0e0b09">
+    <meta name="description" content="Sebuah kejutan kecil, dibuat dengan banyak cinta.">
+    <title>Untuk kita, selalu ♥</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <canvas class="dust-canvas" id="dustCanvas" aria-hidden="true"></canvas>
+    <div class="ambient ambient-one" aria-hidden="true"></div>
+    <div class="ambient ambient-two" aria-hidden="true"></div>
+
+    <main>
+      <section class="lock-screen" id="lockScreen" aria-labelledby="lockTitle">
+        <div class="stars" aria-hidden="true"></div>
+        <div class="lock-content">
+          <div class="eyebrow"><span class="tiny-star">✦</span> A LITTLE SOMETHING FOR YOU <span class="tiny-star">✦</span></div>
+          <div class="lock-heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+              <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+          </div>
+          <p class="lock-kicker">Hanya untuk kita berdua</p>
+          <h1 id="lockTitle">Masukkan tanggal<br>spesial kita</h1>
+          <p class="lock-hint">Petunjuk: hari yang mengubah segalanya.</p>
+          <div class="pin-display" id="pinDisplay" aria-label="Belum ada angka yang dimasukkan">
+            <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+          </div>
+          <p class="pin-error" id="pinError" aria-live="polite"></p>
+          <div class="keypad" id="keypad" aria-label="Keypad PIN">
+            <button type="button" class="key" data-key="1">1</button>
+            <button type="button" class="key" data-key="2">2</button>
+            <button type="button" class="key" data-key="3">3</button>
+            <button type="button" class="key" data-key="4">4</button>
+            <button type="button" class="key" data-key="5">5</button>
+            <button type="button" class="key" data-key="6">6</button>
+            <button type="button" class="key" data-key="7">7</button>
+            <button type="button" class="key" data-key="8">8</button>
+            <button type="button" class="key" data-key="9">9</button>
+            <span class="key-spacer" aria-hidden="true"></span>
+            <button type="button" class="key" data-key="0">0</button>
+            <button type="button" class="key key-delete" data-key="delete" aria-label="Hapus angka terakhir">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="20" height="20" aria-hidden="true">
+                <path d="M21 4H8l-7 8 7 8h13a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2z"/>
+                <line x1="18" y1="9" x2="12" y2="15"/>
+                <line x1="12" y1="9" x2="18" y2="15"/>
+              </svg>
+            </button>
+          </div>
+          <p class="lock-footnote">Dibuat dengan sepenuh hati <span>♥</span></p>
+        </div>
+      </section>
+
+      <section class="countdown-screen" id="countdownScreen" aria-live="assertive" hidden>
+        <div class="envelope" aria-hidden="true"><span>♥</span></div>
+        <p class="eyebrow">Membuka sesuatu yang istimewa</p>
+        <div class="count-number" id="countNumber">4</div>
+        <p class="count-caption">Untuk Bubub, dari Pajoy</p>
+        <p class="count-lyric">“Badai telah berlalu, ku aman ada bersamamu.”</p>
+      </section>
+
+      <div class="site-shell" id="siteShell" hidden>
+        <header class="topbar">
+          <a class="brand" href="#home" data-go="home" aria-label="Kembali ke beranda">
+            <span class="brand-mark" aria-hidden="true">♥</span>
+            <span>our little universe</span>
+          </a>
+          <div class="topbar-right">
+            <span class="today-label" id="todayLabel"></span>
+            <button class="music-button" id="musicButton" type="button" aria-label="Putar musik" title="Putar atau jeda musik">
+              <span class="music-eq" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="music-label">Banda Neira — Sampai Jadi Debu</span>
+            </button>
+            <audio id="backgroundMusic" loop preload="none"></audio>
+          </div>
+        </header>
+
+        <div class="lyric-strip" id="lyricStrip" aria-live="polite" hidden>
+          <span class="lyric-note" aria-hidden="true">♪</span>
+          <span class="lyric-text" id="lyricText">Badai tuan telah berlalu...</span>
+        </div>
+
+        <section class="welcome section-view active" id="home" data-section="home">
+          <div class="welcome-copy">
+            <p class="eyebrow"><span class="tiny-star">✦</span> HARI ISTIMEWA KITA <span class="tiny-star">✦</span></p>
+            <h1>Selamat anniversary,<br><em id="partnerName">Sayang</em><span class="title-heart"> ♡</span></h1>
+            <p class="welcome-message">Banyak hal yang ingin aku rayakan hari ini, bub. Tapi yang paling aku syukuri adalah kita masih bersama sampai detik ini. Terima kasih sudah bertahan, sabar, dan tetap memilih aku. Kamu rumah paling nyaman buat aku pulang. Aku sayang kamu. ❤️</p>
+            <div class="hero-actions">
+              <button class="primary-cta" type="button" data-go="story">
+                <span>Buka cerita kita</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/>
+                </svg>
+              </button>
+              <button class="text-link" type="button" data-go="letter">Baca surat untukmu <span>↗</span></button>
+            </div>
+          </div>
+
+          <div class="hero-art" aria-label="Mystery Puzzle Vault kenangan kita">
+            <div class="hero-orbit orbit-one" aria-hidden="true"></div>
+            <div class="hero-orbit orbit-two" aria-hidden="true"></div>
+            <div class="hero-portrait-frame" id="heroPortraitFrame">
+              <div class="memory-vault" id="memoryVault">
+                <div class="memory-vault-grid" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="memory-vault-content">
+                  <div class="memory-vault-icon" aria-hidden="true">
+                    <span>♥</span>
+                    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="5" y="14" width="22" height="15" rx="4"/>
+                      <path d="M9 14V9a7 7 0 0 1 14 0v5M16 20v4"/>
+                    </svg>
+                  </div>
+                  <strong class="memory-vault-title">MYSTERY PUZZLE VAULT</strong>
+                  <p class="memory-vault-prompt">8 potongan kenangan menunggu untuk disusun</p>
+                  <p class="memory-vault-progress">PROGRES BAB <strong id="chapterProgress">1 / 9</strong></p>
+                  <button class="memory-vault-button" id="heroPuzzleButton" type="button" disabled>Susun Puzzle</button>
+                </div>
+              </div>
+              <div class="hero-portrait-vignette" aria-hidden="true"></div>
+              <canvas class="hero-mosaic" id="heroMosaic" role="img" aria-label="Mozaik delapan foto kenangan, tersusun lengkap" hidden></canvas>
+            </div>
+            <div class="hero-lyric-pill">“Sampai kita tua, sampai jadi debu.”</div>
+            <span class="hero-sparkle sparkle-one" aria-hidden="true">✦</span>
+            <span class="hero-sparkle sparkle-two" aria-hidden="true">✧</span>
+            <span class="hero-caption">our days, our way</span>
+          </div>
+
+          <div class="home-bottom">
+            <div class="home-date">
+              <span class="date-icon" aria-hidden="true">♡</span>
+              <span><small>SEJAK HARI ITU</small><strong id="sinceDate">1 Desember 2023</strong></span>
+            </div>
+            <div class="home-counter">
+              <strong id="homeDays">0</strong>
+              <span>hari bersama<br>dan terus bertambah</span>
+            </div>
+            <div class="step-indicator"><span id="chapterStepProgress">BAB 1 DARI 9</span><span>✦</span></div>
+          </div>
+          <div class="floating-hearts" aria-hidden="true"><span>✦</span><span>♡</span><span>✧</span><span>♡</span><span>✦</span><span>✧</span></div>
+        </section>
+
+        <section class="section-view content-section" id="story" data-section="story" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">BAB-BAB KECIL YANG BERARTI</p>
+            <h2>Our <em>Story</em></h2>
+            <p>Kalau dipikir-pikir, semuanya berawal dari hal sederhana.</p>
+          </div>
+          <div class="timeline" id="timeline"></div>
+
+          <div class="subsection-divider" aria-hidden="true"><span>✦</span></div>
+
+          <div class="section-heading subsection-heading">
+            <p class="eyebrow">TEMPAT-TEMPAT YANG JADI SAKSI</p>
+            <h3>Jejak <em>Tempat Kita</em></h3>
+            <p>Ketuk tiap pin kenangan untuk membaca cerita di baliknya.</p>
+          </div>
+          <div class="spots-grid" id="spotsGrid"></div>
+          <div class="spot-detail-card" id="spotDetailCard" aria-live="polite"></div>
+
+          <button class="section-next" type="button" data-go="gallery">Lanjut ke galeri kenangan <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="section-view content-section" id="gallery" data-section="gallery" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">POTONGAN KECIL KEBAHAGIAAN</p>
+            <h2>Our <em>Gallery</em></h2>
+            <p>Momen-momen yang ingin aku simpan selamanya.</p>
+          </div>
+          <div class="gallery-wrap">
+            <div class="gallery-track" id="galleryTrack" aria-label="Galeri foto"></div>
+          </div>
+          <div class="gallery-meta">
+            <span class="gallery-counter" id="galleryCounter">1 / 8</span>
+            <p class="gallery-note">Geser untuk melihat foto lainnya; ketuk foto tengah untuk memperbesar</p>
+          </div>
+          <button class="section-next" type="button" data-go="time">Lanjut ke penghitung waktu <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="section-view content-section" id="time" data-section="time" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">WAKTU TERBAIK ADALAH WAKTU BERSAMAMU</p>
+            <h2>Every second, <em>us.</em></h2>
+            <p>Waktu terus berjalan, dan aku masih memilih kamu.</p>
+          </div>
+          <div class="time-card">
+            <span class="time-flower" aria-hidden="true">✦</span>
+            <p class="time-caption">Kita sudah bersama selama</p>
+            <div class="time-grid">
+              <div><strong id="daysCount">0</strong><span>hari</span></div><i>:</i>
+              <div><strong id="hoursCount">00</strong><span>jam</span></div><i>:</i>
+              <div><strong id="minutesCount">00</strong><span>menit</span></div><i>:</i>
+              <div><strong id="secondsCount">00</strong><span>detik</span></div>
+            </div>
+            <p class="time-footnote">...dan setiap detiknya terasa lebih hangat karena ada kamu <span>♡</span></p>
+          </div>
+          <button class="section-next" type="button" data-go="letter">Lanjut baca surat cinta <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="section-view content-section" id="letter" data-section="letter" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">DARI AKU, UNTUK KAMU</p>
+            <h2>A little <em>love letter</em></h2>
+            <p>Tidak semua hal bisa disampaikan lewat chat, jadi aku tulis di sini.</p>
+          </div>
+          <article class="letter-card">
+            <div class="letter-top">
+              <span class="letter-seal" aria-hidden="true">♥</span>
+              <span class="letter-date" id="letterDate"></span>
+            </div>
+            <p class="letter-dear">Untuk <span id="letterName">Sayang</span>,</p>
+            <div class="letter-body" id="letterBody"></div>
+            <p class="letter-signoff">Dari Pajoy untuk Bubub <span>♡</span></p>
+            <div class="letter-controls">
+              <button class="letter-replay" type="button" id="replayLetter">Baca lagi dari awal ↻</button>
+              <button class="letter-replay" type="button" id="finishLetter" hidden>Tampilkan seluruh surat ↓</button>
+            </div>
+          </article>
+          <button class="section-next" type="button" data-go="forYou">Lanjut ke ruang untukmu <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="section-view content-section" id="forYou" data-section="forYou" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">KHUSUS UNTUK HARI-HARI KAMU</p>
+            <h2>Open <em>When...</em></h2>
+            <p>Amplop-amplop ini bisa kamu buka kapan pun saat kamu membutuhkannya.</p>
+          </div>
+          <div class="open-when-grid" id="openWhenGrid"></div>
+
+          <div class="subsection-divider" aria-hidden="true"><span>✦</span></div>
+
+          <div class="section-heading subsection-heading">
+            <p class="eyebrow">STOPLES CAHAYA KECIL</p>
+            <h3>Alasan Aku <em>Memilihmu</em></h3>
+            <p>Sentuh toplesnya untuk mengambil satu catatan kecil dariku.</p>
+          </div>
+          <div class="jar-showcase">
+            <button class="jar-button" id="memoryJarBtn" type="button" aria-label="Ambil satu alasan dari stoples kenangan">
+              <svg class="jar-svg" viewBox="0 0 160 200" fill="none" aria-hidden="true">
+                <rect x="46" y="14" width="68" height="16" rx="6" fill="#3a291e" stroke="#e6b16a" stroke-width="2"/>
+                <rect x="52" y="30" width="56" height="10" rx="3" fill="#241912" stroke="#e6b16a" stroke-width="1.5"/>
+                <path d="M44 40 C30 46 24 62 24 84 L24 166 C24 180 34 190 48 190 L112 190 C126 190 136 180 136 166 L136 84 C136 62 130 46 116 40 Z" fill="rgba(230, 177, 106, 0.08)" stroke="rgba(245, 205, 145, 0.55)" stroke-width="2.2"/>
+                <path d="M36 74 C36 62 42 54 50 50" stroke="rgba(255, 244, 229, 0.32)" stroke-width="2.5" stroke-linecap="round"/>
+                <circle class="jar-spark" cx="56" cy="112" r="3" fill="#f5cd91"/>
+                <circle class="jar-spark" cx="98" cy="96" r="2.5" fill="#d9787e"/>
+                <circle class="jar-spark" cx="80" cy="142" r="3.5" fill="#e6b16a"/>
+                <circle class="jar-spark" cx="108" cy="154" r="2.5" fill="#f5cd91"/>
+                <circle class="jar-spark" cx="52" cy="156" r="2.5" fill="#d9787e"/>
+                <text x="80" y="124" text-anchor="middle" fill="#e6b16a" font-size="22" font-family="serif">♥</text>
+              </svg>
+              <span class="jar-tap-hint">Ketuk stoplesnya ✦</span>
+            </button>
+            <div class="jar-note-card">
+              <div class="jar-note-meta">
+                <span class="eyebrow">CATATAN DARI STOPLES</span>
+                <span class="jar-progress" id="jarProgress">0 / 12 dibuka</span>
+              </div>
+              <p class="jar-note-text" id="jarNoteText">Ketuk stoples cahaya di samping untuk melihat alasan pertama kenapa aku selalu memilih kamu.</p>
+              <button class="jar-draw-btn" id="jarDrawBtn" type="button">Ambil satu alasan ✦</button>
+            </div>
+          </div>
+
+          <div class="subsection-divider" aria-hidden="true"><span>✦</span></div>
+
+          <div class="section-heading subsection-heading">
+            <p class="eyebrow">RENCANA KECIL KE DEPAN</p>
+            <h3>Our <em>Bucket List</em></h3>
+            <p>Centang yang mau kita wujudkan, atau tambah keinginanmu sendiri.</p>
+          </div>
+          <div class="bucket-card">
+            <div class="bucket-list" id="bucketList"></div>
+            <form class="bucket-form" id="bucketForm">
+              <input type="text" id="bucketInput" maxlength="90" placeholder="Tambah impian baru kita di sini..." aria-label="Tambah impian baru">
+              <button type="submit">Tambah +</button>
+            </form>
+            <button class="time-capsule-button" id="sendBucketWhatsapp" type="button">Kirim Bucket List ke WhatsApp Pajoy</button>
+          </div>
+
+          <button class="section-next" type="button" data-go="vouchers">Lanjut ke voucher spesial <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="section-view content-section" id="vouchers" data-section="vouchers" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">BISA DITUKAR KAPAN SAJA</p>
+            <h2>Little love <em>vouchers</em></h2>
+            <p>Karena kasih sayang juga perlu sesekali diwujudkan dalam traktiran.</p>
+          </div>
+          <div class="voucher-grid" id="voucherGrid"></div>
+          <p class="gallery-note">Gosok lapisan emas di permukaan kupon untuk membuka hadiahmu ♡</p>
+          <button class="section-next" type="button" data-go="media">Lanjut ke pesan suara <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="section-view content-section" id="media" data-section="media" hidden>
+          <div class="section-heading">
+            <p class="eyebrow">SUARA YANG SELALU INGIN KUDENGAR</p>
+            <h2>A little <em>message</em></h2>
+            <p>Ada pesan kecil yang ingin kusampaikan langsung padamu.</p>
+          </div>
+          <div class="voice-card">
+            <div class="voice-art">
+              <div class="vinyl-disc" aria-hidden="true">
+                <div class="vinyl-core"><span>♫</span></div>
+              </div>
+              <i>♡</i>
+            </div>
+            <div class="voice-copy">
+              <p class="eyebrow">VOICE NOTE DARI AKU</p>
+              <h3>Untuk hari ini,<br>dan hari-hari kita nanti.</h3>
+              <audio id="voiceNote" preload="metadata"></audio>
+              <div class="audio-player">
+                <button class="audio-toggle" id="voiceToggle" type="button" aria-label="Putar pesan suara">
+                  <span aria-hidden="true">▶</span>
+                </button>
+                <div class="audio-controls">
+                  <div class="audio-waveform" id="audioWaveform" aria-hidden="true"></div>
+                  <div class="audio-progress">
+                    <input id="audioSeek" type="range" min="0" max="100" value="0" aria-label="Posisi pesan suara" disabled>
+                    <div class="audio-times"><span id="audioCurrentTime">0:00</span><span id="audioDuration">0:00</span></div>
+                  </div>
+                </div>
+              </div>
+              <p class="audio-transcript" id="audioTranscript"></p>
+              <p class="media-hint" id="mediaHint">Tekan tombol play untuk mendengarkan pesan kecil dariku.</p>
+            </div>
+          </div>
+          <button class="section-next" type="button" data-go="surprise">Lanjut ke kejutan terakhir <span aria-hidden="true">→</span></button>
+        </section>
+
+        <section class="section-view content-section final-section" id="surprise" data-section="surprise" hidden>
+          <div class="final-card">
+            <div class="final-stars" aria-hidden="true">✦　♡　✧　♥　✦</div>
+            <p class="eyebrow">SATU HAL TERAKHIR</p>
+            <h2>Jangan dipencet <span>😳</span></h2>
+            <p>Aku serius, lho. Tapi kalau kamu penasaran...</p>
+            <button class="surprise-button" id="surpriseButton" type="button">Buka kejutan terakhir <span>♡</span></button>
+            <button class="surprise-puzzle-button" id="finalPuzzleButton" type="button" disabled>Susun Puzzle Kenangan Kita ✦</button>
+            <div class="final-message" id="finalMessage" hidden>
+              <span class="final-heart" aria-hidden="true">♥</span>
+              <h3>Will you stay with me<br><em>forever?</em></h3>
+              <p>Di semua cerita yang belum kita tulis,<br>aku harap kita tetap jadi tokoh utamanya.<br>Sampai kita tua, sampai jadi debu.</p>
+              <span class="final-sign">I love you, always.</span>
+
+              <div class="promise-card" id="promiseCard">
+                <div class="promise-card-head">
+                  <span>OFFICIAL ANNIVERSARY PASS</span>
+                  <span>№ 004-DEC</span>
+                </div>
+                <p class="promise-names">Pajoy &amp; Bubub</p>
+                <p class="promise-quote">“Sampai kita tua, sampai jadi debu.”</p>
+                <div class="promise-meta">
+                  <div><small>SEJAK</small><strong>1 Des 2023</strong></div>
+                  <div><small>HARI BERSAMA</small><strong id="promiseDays">0</strong></div>
+                  <div><small>STATUS</small><strong>Selamanya ♡</strong></div>
+                </div>
+                <button class="promise-download" id="downloadPromise" type="button">Simpan Kartu Janji (PNG) ↓</button>
+              </div>
+            </div>
+            <div class="time-capsule">
+              <label class="time-capsule-label" for="timeCapsuleMessage">KAPSUL WAKTU / BALAS PESAN</label>
+              <textarea id="timeCapsuleMessage" rows="4" placeholder="Tulis harapan atau balasanmu untuk Pajoy di sini..."></textarea>
+              <button class="time-capsule-button" id="sendTimeCapsule" type="button">Kirim ke WhatsApp Pajoy</button>
+              <div class="time-capsule-history" id="timeCapsuleHistory" aria-live="polite"></div>
+            </div>
+          </div>
+          <button class="section-next" type="button" data-go="home">Kembali ke beranda <span aria-hidden="true">♡</span></button>
+        </section>
+
+        <footer class="site-footer">
+          <span>dibuat dengan banyak cinta</span>
+          <span aria-hidden="true">♡</span>
+          <span>untuk kita, selalu</span>
+        </footer>
+        <nav class="bottom-nav" aria-label="Menu utama" id="bottomNav"></nav>
+      </div>
+
+      <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+      <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+      <dialog class="lightbox" id="lightbox" aria-labelledby="lightboxCaption">
+        <div class="lightbox-panel">
+          <button class="lightbox-close" id="lightboxClose" type="button" aria-label="Tutup foto">×</button>
+          <button class="lightbox-arrow previous" id="lightboxPrev" type="button" aria-label="Foto sebelumnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+          </button>
+          <figure>
+            <img id="lightboxImage" src="" alt="Foto kenangan">
+            <figcaption>
+              <h2 id="lightboxCaption">Kenangan kita</h2>
+              <p id="lightboxStory"></p>
+            </figcaption>
+          </figure>
+          <button class="lightbox-arrow next" id="lightboxNext" type="button" aria-label="Foto berikutnya">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" width="18" height="18" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          </button>
+        </div>
+      </dialog>
+
+      <dialog class="memory-puzzle-dialog" id="memoryPuzzleDialog" aria-labelledby="memoryPuzzleTitle">
+        <div class="memory-puzzle-panel">
+          <button class="memory-puzzle-close" id="memoryPuzzleClose" type="button" aria-label="Tutup puzzle">×</button>
+          <div class="memory-puzzle-heading">
+            <p class="eyebrow">MYSTERY PUZZLE VAULT</p>
+            <h2 id="memoryPuzzleTitle">Susun Puzzle Kenangan</h2>
+            <p>Seret dan pasang setiap keping puzzle ke tempatnya.</p>
+          </div>
+          <div class="jigsaw-workspace" id="jigsawWorkspace" aria-label="Area permainan puzzle jigsaw">
+            <div class="jigsaw-board" id="jigsawBoard" role="img" aria-label="Papan target mozaik">
+              <canvas class="jigsaw-board-silhouette" id="jigsawBoardSilhouette" aria-hidden="true"></canvas>
+              <div class="jigsaw-board-slots" id="jigsawBoardSlots" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+                <span></span><span></span><span></span>
+              </div>
+            </div>
+            <div class="jigsaw-piece-tray" id="jigsawPieceTray" aria-hidden="true">
+              <span class="jigsaw-tray-label">KEPING ACAK</span>
+            </div>
+          </div>
+          <canvas id="memoryPuzzleMasterCanvas" hidden aria-hidden="true"></canvas>
+          <div class="memory-puzzle-status">
+            <strong id="memoryPuzzleProgress">0 / 9 keping terpasang</strong>
+            <p id="memoryPuzzleMessage" aria-live="polite">Seret setiap keping dari area bawah ke siluet yang cocok.</p>
+          </div>
+          <div class="memory-puzzle-complete" id="memoryPuzzleComplete" hidden>
+            <span aria-hidden="true">✦　♥　✦</span>
+            <h3>Semua keping kenangan kita sudah menyatu ♡</h3>
+            <p>Delapan foto dan satu cerita yang utuh.</p>
+          </div>
+          <div class="memory-puzzle-actions">
+            <button class="memory-puzzle-shuffle" id="memoryPuzzleShuffle" type="button">Acak Ulang</button>
+            <button class="memory-puzzle-hint" id="memoryPuzzleHint" type="button">Lihat Petunjuk</button>
+          </div>
+        </div>
+      </dialog>
+
+      <dialog class="envelope-modal" id="envelopeModal" aria-labelledby="envelopeModalTitle">
+        <div class="envelope-modal-paper">
+          <button class="envelope-modal-close" id="envelopeModalClose" type="button" aria-label="Tutup surat">×</button>
+          <span class="letter-seal" aria-hidden="true">♥</span>
+          <p class="eyebrow" id="envelopeModalLabel">OPEN WHEN</p>
+          <h3 id="envelopeModalTitle"></h3>
+          <p class="envelope-modal-body" id="envelopeModalBody"></p>
+          <p class="letter-signoff">Peluk hangat, Pajoy <span>♡</span></p>
+        </div>
+      </dialog>
+    </main>
+    <script src="script.js"></script>
+  </body>
+</html>
